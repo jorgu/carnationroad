@@ -1,5 +1,5 @@
 'use strict'
-let minHead   = 'Nejlikevägens - Presentlista';
+let minHead   = 'Presentlista Nejlikevägen';
 const SHEETID = '15zwtq6-vqxd-s8z2xsCnLgBKzx1dVAlGH9qfYxG7Vqk';
 let query = location.search;
 let category;
@@ -35,10 +35,7 @@ function byggpresentSite(category) {
     urlArray = ['Belopp - Historiskt', '1748322010&range=koptHistorik'];
     myUrlList.push( createUrl(urlArray[0], urlArray[1]));
     
-    urlArray = ['Fonder', '433515930&range=fonder'];
-    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
-    
-    urlArray = ['julklappar/presenter 2014-' + yearNow, 'https://jorgu.github.io/carnationroad/index.html?annat'];
+    urlArray = ['Julklappar/presenter 2014-' + yearNow, 'https://jorgu.github.io/carnationroad/index.html?annat'];
     myUrlList.push( createUrl(urlArray[0], urlArray[1]));
     
     urlArray = ['Önskelistan', 'https://jorgu.github.io/giftlist/'];
