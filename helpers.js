@@ -1,0 +1,148 @@
+'use strict'
+let minHead   = 'Nejlikevägens - Presentlista';
+const SHEETID = '15zwtq6-vqxd-s8z2xsCnLgBKzx1dVAlGH9qfYxG7Vqk';
+let query = location.search;
+let category;
+if (query=='') {category = 'main'} else {category = query}  
+document.getElementsByTagName('title')[0].text = minHead;
+
+byggpresentSite(category);
+
+
+function byggpresentSite(category) {
+  let myUrlList = [];
+  let urlArray = [];
+  let subHeadertxt = ' ';
+
+  if (category == 'main') {
+    let yearNow = new Date().getFullYear() - 1;
+    
+    urlArray = ['Ej Köpt', '1912390681&range=ejKopt'];    
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+    
+    urlArray = ['Köpt', '1410398999&range=kopt'];  
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+    
+    urlArray = ['Köpt & Ej Köpt', '1947622306&range=koptEjkopt'];  
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+    
+    urlArray = ['Belopp/mottagare (köpt)', '382565247&range=beloppMottagare'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+    
+    urlArray = ['Fördelade - ej köpt', '1167838199&range=fordeladeEjKopt'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+        
+    urlArray = ['Belopp - Historiskt', '1748322010&range=koptHistorik'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+    
+    urlArray = ['Fonder', '433515930&range=fonder'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+    
+    urlArray = ['julklappar/presenter 2014-' + yearNow, 'https://jorgu.github.io/carnationroad/index.html?annat'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+    
+    urlArray = ['Önskelistan', 'https://jorgu.github.io/giftlist/'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+  }
+  else {
+    subHeadertxt = 'Historik';
+
+    urlArray = ['   - Alfred -', '183704474&range=allaPaketHistorik.Alfred'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+      
+    urlArray = ['   - Theo -', '183704474&range=allaPaketHistorik.Theo'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+      
+    urlArray = ['   - Theo/Alfred -', '183704474&range=allaPaketHistorik.TheoAlfred'];
+    if(new Date().getFullYear() > 2025) {myUrlList.push( createUrl(urlArray[0], urlArray[1]));}
+      
+    urlArray = ['   - Daniel -', '183704474&range=allaPaketHistorik.Daniel'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+      
+    urlArray = ['   - Moa/Robin -', '183704474&range=allaPaketHistorik.MoaRobin'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+      
+    urlArray = ['   - Lilly/Karl -', '183704474&range=allaPaketHistorik.LillyKarl'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+      
+    urlArray = ['   - Helen/Tommy -', '183704474&range=allaPaketHistorik.HelenTommy'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+
+    urlArray = ['Maria/Fredrik', '183704474&range=allaPaketHistorik.MariaFredrik'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]))
+
+    urlArray = ['Tillbaks till huvudlistan', 'https://jorgu.github.io/carnationroad/index.html'];
+    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
+  }
+
+    var presentDivCenterBtn;
+    var defButtonClass = 'statistikButton statistikButton2';
+
+    presentDivCenterBtn = createElement('div', 'class', 'dummy', '');
+    
+    myUrlList.forEach( item => {
+      var presentBtn = createElement('button', 'class', defButtonClass, item.desc);
+        presentBtn.setAttribute('onClick', item.sheetRange);  
+        presentDivCenterBtn.appendChild(presentBtn)
+    })
+
+    
+    var presentBody;
+    var presentDivCenter;
+    var presentHeader;
+    var presentDivSub;
+    
+    presentBody = document.getElementById('presentSite');
+    presentDivCenter = createElement('div', 'class', 'center', '');
+    presentHeader    = createElement('div', 'class', 'headStatistik', '');
+    presentHeader.setAttribute('style', 'font-size: 24px; italic: true');
+    presentHeader.textContent = minHead;
+    
+    presentDivSub = createElement('div', 'class', 'headStatistik', subHeadertxt);
+    presentDivSub.setAttribute('style','font-size: 14px; margin: 14px 2px;');
+    presentDivSub.appendChild(presentDivCenterBtn);
+    presentHeader.appendChild(presentDivSub);
+    /**/
+    presentHeader.appendChild(presentDivCenterBtn);
+    presentDivCenter.appendChild(presentHeader);
+    
+    presentBody.appendChild(presentDivCenter);
+    
+  }
+
+
+  function createUrl(text, range) {
+
+    let urlObject;
+    let urlTemp;
+
+    if (String(range).includes('https')) {
+      urlTemp = 'window.location.href="' + range + '"';
+    }
+    else {
+      urlTemp = createLink(range);
+    }
+
+    urlObject = {desc:text, sheetRange: urlTemp };
+  
+    return urlObject;
+  }
+
+  
+
+    function createElement(element, attribut, attributvarde, text) {
+            
+      var elementObjekt = document.createElement(element);
+      elementObjekt.setAttribute(attribut,attributvarde);
+      elementObjekt.textContent = text;
+    
+     return elementObjekt;
+    }
+    
+
+    function createLink(range) {
+
+      let preUrl  = `window.location.href="https://docs.google.com/spreadsheets/d/${SHEETID}/htmlembed/sheet?gid=${range}"`;
+      return preUrl;
+    }   
+    
