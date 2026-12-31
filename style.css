@@ -61,7 +61,7 @@ body {
 }
 
 #poweredBy {
-  order: 999;
+  /*order: 999;*/
   margin-top: auto;
   padding: 20px 0;
   color: #dad9d9;

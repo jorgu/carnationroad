@@ -84,6 +84,10 @@ function byggpresentSite(category) {
         presentDivCenterBtn.appendChild(presentBtn)
     })
 
+    const footer = document.createElement('footer');
+    footer.id = 'poweredBy';
+    footer.textContent = 'Powered By JorgenG · 2026';
+    presentDivCenterBtn.appendChild(footer);
     
     var presentBody;
     var presentDivCenter;
@@ -106,11 +110,6 @@ function byggpresentSite(category) {
     
     presentBody.appendChild(presentDivCenter);  
     
-    const footer = document.createElement('footer');
-    footer.id = 'poweredBy';
-    footer.textContent = 'Powered By JorgenG · 2026';
-    presentBody.appendChild(footer);
-    //document.getElementById('presentSite').appendChild(footer);
   }
 
 
