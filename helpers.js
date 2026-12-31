@@ -1,13 +1,12 @@
 'use strict'
 let minHead   = 'Presentlista Nejlikevägen';
 const SHEETID = '15zwtq6-vqxd-s8z2xsCnLgBKzx1dVAlGH9qfYxG7Vqk';
-let query = location.search;
+const month = new Date().getMonth() + 1+3; // 1–12
+const isChristmasSeason = month === 11 || month === 12 || month === 1; // November, December, January
+const query = location.search;
 let category;
 if (query=='') {category = 'main'} else {category = query}  
 document.getElementsByTagName('title')[0].text = minHead;
-
-byggpresentSite(category);
-
 
 function byggpresentSite(category) {
   let myUrlList = [];
@@ -38,7 +37,7 @@ function byggpresentSite(category) {
     urlArray = ['Julklappar/presenter 2014-' + yearNow, 'https://jorgu.github.io/carnationroad/index.html?annat'];
     myUrlList.push( createUrl(urlArray[0], urlArray[1]));
     
-    urlArray = ['Önskelistan', 'https://jorgu.github.io/giftlist/'];
+    urlArray = ['[ Önskelistan ]', 'https://jorgu.github.io/giftlist/'];
     myUrlList.push( createUrl(urlArray[0], urlArray[1]));
   }
   else {
@@ -73,7 +72,9 @@ function byggpresentSite(category) {
   }
 
     var presentDivCenterBtn;
-    var defButtonClass = 'statistikButton statistikButton2';
+    const defButtonClass = isChristmasSeason ? 'theButtonChristmas theButton2' : 'theButton theButton2';
+
+    const headClass = isChristmasSeason ? 'headChristmas' : 'headDefault';
 
     presentDivCenterBtn = createElement('div', 'class', 'dummy', '');
     
@@ -91,11 +92,11 @@ function byggpresentSite(category) {
     
     presentBody = document.getElementById('presentSite');
     presentDivCenter = createElement('div', 'class', 'center', '');
-    presentHeader    = createElement('div', 'class', 'headStatistik', '');
+    presentHeader    = createElement('div', 'class', headClass, '');
     presentHeader.setAttribute('style', 'font-size: 24px; italic: true');
     presentHeader.textContent = minHead;
     
-    presentDivSub = createElement('div', 'class', 'headStatistik', subHeadertxt);
+    presentDivSub = createElement('div', 'class', headClass, subHeadertxt);
     presentDivSub.setAttribute('style','font-size: 14px; margin: 14px 2px;');
     presentDivSub.appendChild(presentDivCenterBtn);
     presentHeader.appendChild(presentDivSub);
@@ -103,8 +104,13 @@ function byggpresentSite(category) {
     presentHeader.appendChild(presentDivCenterBtn);
     presentDivCenter.appendChild(presentHeader);
     
-    presentBody.appendChild(presentDivCenter);
+    presentBody.appendChild(presentDivCenter);  
     
+    const footer = document.createElement('footer');
+    footer.id = 'poweredBy';
+    footer.textContent = 'Powered By JorgenG · 2026';
+    presentBody.appendChild(footer);
+    //document.getElementById('presentSite').appendChild(footer);
   }
 
 
@@ -143,3 +149,16 @@ function byggpresentSite(category) {
       return preUrl;
     }   
     
+
+function updateFavicon() {
+  const faviconEl = document.querySelector('#favicon');
+  if (!faviconEl) return;
+  
+  faviconEl.type = 'image/svg+xml';
+  faviconEl.href = isChristmasSeason ? './images/favicon-jul.svg' : './images/favicon-fodelsedag.svg';
+}
+
+updateFavicon();
+
+byggpresentSite(category);
+

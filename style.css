@@ -1,7 +1,7 @@
 /* Place your CSS styles in this file */
 
-.statistikButton {
-  background-color: #07879e;
+.theButton {
+  background-color: #0a538f;
   border: none;
   color: white;
   padding: 10px 32px;
@@ -16,7 +16,23 @@
  /* box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19); */
 }
 
-.statistikButton2:hover {
+.theButtonChristmas {
+  background-color: #d60606;
+  border: none;
+  color: white;
+  padding: 10px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  font-family: Arial, Tahoma, Verdana, sans-serif;
+  width: 200px;
+  margin: 4px 2px;
+  cursor: pointer;
+ /* box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19); */
+}
+
+.theButton2:hover {
   box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24),0 17px 50px 0 rgba(0,0,0,0.19);
 }
 
@@ -31,10 +47,24 @@
   width: 220px;
 }
 
-.headStatistik {
-  color: #eb7844 
+.headDefault {
+  color: #ce2828 
 }
+
+.headChristmas {
+  color: #32962f 
+}
+
 
 body {
   font-family: Arial, Tahoma, Verdana, sans-serif;
+}
+
+#poweredBy {
+  order: 999;
+  margin-top: auto;
+  padding: 20px 0;
+  color: #dad9d9;
+  font-size: .8rem;
+  text-align: center;
 }
