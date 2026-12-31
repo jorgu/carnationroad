@@ -1,7 +1,7 @@
 'use strict'
 let minHead   = 'Presentlista Nejlikevägen';
 const SHEETID = '15zwtq6-vqxd-s8z2xsCnLgBKzx1dVAlGH9qfYxG7Vqk';
-const month = new Date().getMonth() + 1+3; // 1–12
+const month = new Date().getMonth() + 1; // 1–12
 const isChristmasSeason = month === 11 || month === 12 || month === 1; // November, December, January
 const query = location.search;
 let category;
