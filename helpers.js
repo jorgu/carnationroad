@@ -22,9 +22,6 @@ function byggpresentSite(category) {
     urlArray = ['Köpt', '1410398999&range=kopt'];  
     myUrlList.push( createUrl(urlArray[0], urlArray[1]));
     
-    urlArray = ['Köpt & Ej Köpt', '1947622306&range=koptEjkopt'];  
-    myUrlList.push( createUrl(urlArray[0], urlArray[1]));
-    
     urlArray = ['Belopp/mottagare (köpt)', '382565247&range=beloppMottagare'];
     myUrlList.push( createUrl(urlArray[0], urlArray[1]));
     
